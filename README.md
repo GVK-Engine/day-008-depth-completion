@@ -1,4 +1,4 @@
-# Day 8: LiDAR-Camera Depth Completion
+# LiDAR-Camera Depth Completion
 
 **Vamshikrishna Gadde | MS Robotics and Autonomous Systems, ASU, Dec 2026**
 
@@ -6,7 +6,7 @@
 
 ## The Problem
 
-Day 2 proved cameras fail beyond 35m. Day 7 proved LiDAR fails in dense fog. Neither sensor is sufficient alone. They fail in completely different conditions. Day 8 fuses both to cover each other's failures.
+Stereo depth proved cameras fail beyond 35m. Adverse weather proved LiDAR fails in dense fog. Neither sensor is sufficient alone. They fail in completely different conditions. Depth completion fuses both to cover each other's failures.
 
 ---
 
@@ -38,7 +38,7 @@ Day 2 proved cameras fail beyond 35m. Day 7 proved LiDAR fails in dense fog. Nei
 
 ![Evaluation Chart](evaluation_chart.png)
 
-| Distance Band | Camera Only (Day 2) | Fusion (Day 8) | Improvement |
+| Distance Band | Camera only | Fusion | Improvement |
 |---|---|---|---|
 | 0-10m | 1.039m MAE | 0.024m MAE | 44x better |
 | 10-20m | 2.302m MAE | 0.236m MAE | 10x better |
@@ -54,7 +54,7 @@ Evaluated using 80/20 holdout. 20% of LiDAR points withheld as ground truth, nev
 
 ```
 Camera:  dense image, no depth information
-         error at 50m+ = 8.813m (Day 2)
+         error at 50m+ = 8.813m (camera only)
 
 LiDAR:   accurate depth, only 4.1% pixel coverage
          95.9% of pixels have no depth measurement
@@ -149,9 +149,9 @@ LiDAR occlusion shadows are a physical constraint no algorithm fully solves. Com
 ## Connection to the Series
 
 ```
-Day 2: Camera alone fails at 35m+, MAE 8.813m
-Day 7: LiDAR alone fails below 75m fog visibility
-Day 8: Fuse both, 44x improvement at 0-10m, 6x at 50m+
+Stereo depth: Camera alone fails at 35m+, MAE 8.813m
+Adverse weather: LiDAR alone fails below 75m fog visibility
+Depth completion: Fuse both, 44x improvement at 0-10m, 6x at 50m+
 ```
 
 ---
